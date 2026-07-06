@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background: radial-gradient(circle at top,#1a001f,#000000);
+overflow-x:hidden;
+color:white;
+min-height:100vh;
+text-align:center;
+}
+
+/* container */
+.container{
+max-width:900px;
+margin:auto;
+padding:40px 20px;
+position:relative;
+z-index:2;
+}
+
+/* title */
+h1{
+font-family:'Dancing Script',cursive;
+font-size:55px;
+margin-top:20px;
+color:#ff4da6;
+text-shadow:0 0 20px #ff4da6;
+}
+
+.subtitle{
+font-size:18px;
+margin-bottom:25px;
+color:#ddd;
+}
+
+/* button */
+button{
+margin-top:25px;
+padding:15px 40px;
+border:none;
+border-radius:50px;
+font-size:16px;
+cursor:pointer;
+background:#ff4da6;
+color:white;
+font-weight:bold;
+transition:0.5s;
+box-shadow:0 0 20px #ff4da6;
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 0 35px #ff4da6;
+}
+
+/* fade button */
+.fade-out{
+opacity:0;
+transform:scale(0.7);
+pointer-events:none;
+transition:0.8s;
+}
+
+/* card */
+.card{
+margin-top:25px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(12px);
+padding:30px;
+border-radius:20px;
+box-shadow:0 0 20px rgba(255,77,166,0.2);
+display:none;
+text-align:left;
+border:1px solid rgba(255,77,166,0.3);
+}
+
+/* typing */
+#typewriter{
+font-size:18px;
+white-space:pre-line;
+line-height:2;
+border-right:2px solid #ff4da6;
+padding-right:5px;
+animation:blink 0.8s infinite;
+}
+
+@keyframes blink{
+50%{border-color:transparent;}
+}
+
+/* hearts */
+.heart{
+position:fixed;
+bottom:-20px;
+color:#ff4da6;
+font-size:20px;
+animation:float 6s linear infinite;
+text-shadow:0 0 10px #ff4da6;
+}
+
+@keyframes float{
+0%{transform:translateY(0) rotate(0);opacity:1;}
+100%{transform:translateY(-110vh) rotate(360deg);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>To My Love ❤️</h1>
+<div class="subtitle">A message from the darkness of my heart 🌙</div>
+
+<button id="loveBtn" onclick="startLove()">FOR YOU ❤️</button>
+
+<div class="card" id="card">
+<p id="typewriter"></p>
+</div>
+
+</div>
+
+<audio id="music" loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const text = `Nur Raniaa qistinaa,
+
+Haiii takdelahh saje nak cakappp yang alwayss takecaree of urselff auu
+and alwayyss lovee yourselff moree okayy don't hearr anything people say bad about you
+just be urselff okayy. Kau kuat niaa okayyyy be happyy everydayy niaaa
+kau kene kuatt tauuuu aku tauu kau kuatt. makeesureee takecaree sebelumm gi kejeee tuu
+semangatt yahhh kejee tuu leklokkkk jgnn malass malass sikitt lagiii. nntii nak sambung belaja daaa
+tujelaa kutt tak banyakk un hehe sajee kacauu kauuu sorryy yahhh
+
+For you NUR RANIA QISTINA`;
+
+let i = 0;
+let started = false;
+
+function startLove(){
+
+// fade button
+const btn = document.getElementById("loveBtn");
+btn.classList.add("fade-out");
+
+// show card
+document.getElementById("card").style.display = "block";
+
+// play music
+const music = document.getElementById("music");
+music.play();
+
+// start typing
+if(!started){
+started = true;
+typeWriter();
+}
+
+// hearts
+setInterval(createHeart,300);
+}
+
+function typeWriter(){
+const el = document.getElementById("typewriter");
+
+if(i < text.length){
+el.innerHTML += text.charAt(i);
+i++;
+setTimeout(typeWriter,35);
+}
+}
+
+function createHeart(){
+const heart = document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML = "❤️";
+
+heart.style.left = Math.random()*100 + "vw";
+heart.style.fontSize = (15 + Math.random()*20) + "px";
+heart.style.animationDuration = (4 + Math.random()*5) + "s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),9000);
+}
+
+</script>
+
+</body>
+</html>
